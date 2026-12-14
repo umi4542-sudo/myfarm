@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイファーム体重管理</title>
+<style>
+  :root {
+    --bg: #f3f6ea;
+    --card: #ffffff;
+    --green: #5f8a3a;
+    --green-dark: #44692a;
+    --green-soft: #e8efdc;
+    --text: #33421f;
+    --muted: #6f7d5e;
+    --soil: #7d5a4f;
+    --soil-dark: #5e4037;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  }
+  .wrap { max-width: 360px; margin: 0 auto; padding: 14px 12px 40px; }
+  .status { text-align: center; font-size: 12px; color: var(--green); min-height: 18px; margin-bottom: 6px; }
+  .status.error { color: #b3412f; }
+  .card { background: var(--card); border-radius: 16px; padding: 12px; box-shadow: 0 2px 8px rgba(80,100,40,.08); margin-bottom: 14px; }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  h1 { font-size: 15px; margin: 0; color: var(--green-dark); }
+  .btn-small { border: 0; background: var(--green-soft); color: var(--green-dark); border-radius: 999px; padding: 5px 10px; font-size: 11px; cursor: pointer; font-family: inherit; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .stat { background: #f7f9f2; border-radius: 10px; padding: 8px 4px; text-align: center; }
+  .stat small { display: block; font-size: 10px; color: var(--muted); }
+  .stat b { font-size: 16px; color: var(--green-dark); }
+  .progress-row { display: flex; justify-content: space-between; font-size: 11px; margin: 10px 0 4px; }
+  .bar { height: 8px; background: var(--green-soft); border-radius: 999px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, #9cc26b, var(--green)); transition: width .6s; }
+  .label { font-size: 12px; margin: 0 0 4px 4px; display: flex; justify-content: space-between; }
+  .pasture {
+    position: relative; height: 96px; border: 3px solid var(--soil); border-radius: 12px; margin-bottom: 14px;
+    background: linear-gradient(#dcebf3 0%, #e6f0dc 45%, #b9dbab 100%); overflow: hidden;
+  }
+  .animal { position: absolute; font-size: 24px; animation: bob 2.4s ease-in-out infinite; }
+  .pasture .empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: var(--muted); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .field {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px;
+    background: var(--soil); border: 3px solid var(--soil-dark); border-radius: 12px; margin-bottom: 6px;
+  }
+  .plot { height: 34px; border-radius: 8px; background: #8f6b5f; display: grid; place-items: center; font-size: 20px; }
+  .basket { font-size: 18px; min-height: 22px; margin: 0 4px 14px; letter-spacing: 2px; word-break: break-all; }
+  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  input {
+    width: 100%; border: 1.5px solid #d6dec9; border-radius: 10px; padding: 10px; font-size: 14px;
+    font-family: inherit; color: var(--text); background: #fff;
+  }
+  input:focus { outline: none; border-color: var(--green); }
+  .btn {
+    width: 100%; border: 0; border-radius: 10px; padding: 11px; font-size: 14px; font-weight: bold; color: #fff;
+    background: var(--green); box-shadow: 0 3px 0 var(--green-dark); cursor: pointer; font-family: inherit;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green-dark); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .history { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+  .history li { display: flex; gap: 8px; padding: 6px 2px; border-bottom: 1px dashed #e2e8d8; }
+  .history li:last-child { border-bottom: 0; }
+  .history .d { color: var(--muted); width: 72px; flex: none; }
+  .history .w { font-weight: bold; width: 56px; flex: none; }
+  .history .m { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  svg.chart { width: 100%; height: 90px; display: block; margin-bottom: 6px; }
+  dialog { border: 0; border-radius: 16px; padding: 16px; width: min(330px, 92vw); color: var(--text); }
+  dialog::backdrop { background: rgba(40,50,20,.35); }
+  dialog h2 { font-size: 15px; margin: 0 0 12px; }
+  dialog label { display: block; font-size: 12px; margin: 10px 0 4px; }
+  dialog .note { font-size: 11px; color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
+  .row { display: flex; gap: 8px; margin-top: 14px; }
+  .row .btn-small { flex: 1; padding: 10px; font-size: 13px; }
+  .row .btn { flex: 1; }
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(80px);
+    background: var(--green-dark); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px;
+    transition: transform .3s; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="status" id="status">🌱 農園データを読み込み中...</div>
+
+  <div class="card">
+    <div class="head">
+      <h1>🚜 マイファーム体重管理</h1>
+      <button class="btn-small" id="openSettings">⚙️ 目標設定</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>現在の体重</small><b id="current">--.- kg</b></div>
+      <div class="stat"><small>目標体重</small><b id="goal">--.- kg</b></div>
+      <div class="stat"><small>記録回数</small><b id="count">0 回</b></div>
+    </div>
+    <div class="progress-row"><span id="remain">目標まであと -- kg</span><span id="pct">0%</span></div>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+
+  <p class="label"><span>🏡 みんなの牧場（達成度で仲間が増える！）</span></p>
+  <div class="pasture" id="pasture"></div>
+
+  <p class="label"><span>🌱 わくわく畑（記録3回で1つ収穫！）</span><span id="harvest">収穫: 0個</span></p>
+  <div class="field" id="field"></div>
+  <div class="basket" id="basket"></div>
+
+  <div class="card">
+    <div class="inputs">
+      <input id="weight" type="number" inputmode="decimal" step="0.1" min="1" max="499" placeholder="体重 (例: 58.5)">
+      <input id="memo" type="text" maxlength="200" placeholder="ひとことメモ (任意)">
+    </div>
+    <button class="btn" id="record">💧 記録して畑に水やりする！</button>
+  </div>
+
+  <div class="card" id="historyCard" hidden>
+    <p class="label" style="margin-left:0"><span>📈 最近の記録</span></p>
+    <svg class="chart" id="chart" viewBox="0 0 300 90" preserveAspectRatio="none"></svg>
+    <ul class="history" id="history"></ul>
+  </div>
+</div>
+
+<dialog id="settings">
+  <h2>⚙️ 設定</h2>
+  <label for="goalInput">目標体重 (kg)</label>
+  <input id="goalInput" type="number" inputmode="decimal" step="0.1" min="1" max="499" placeholder="例: 55.0">
+
+  <label for="apiInput">データ保存先（Apps Script の URL）</label>
+  <input id="apiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+  <label for="keyInput">合言葉</label>
+  <input id="keyInput" type="password" autocomplete="off" placeholder="Apps Script の setup で表示されたもの">
+  <p class="note">保存先と合言葉はこの端末のブラウザにだけ保存されます。空欄のままだと「お試しモード」になり、記録はこのブラウザ内にだけ残ります。</p>
+
+  <div class="row">
+    <button class="btn-small" id="cancelSettings">キャンセル</button>
+    <button class="btn" id="saveSettings">保存</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// 既定のデータ保存先。ここに Apps Script の URL を書いておくと、設定画面で入力しなくても使えます。
+// （合言葉はここに書かないでください。GitHub に公開されてしまいます）
+const DEFAULT_API_URL = '';
+
+const ANIMALS = ['🐔', '🐑', '🐄', '🐖', '🐐', '🐴', '🦆', '🐇', '🐓', '🦙'];
+const CROPS = ['🥕', '🍅', '🌽', '🥔', '🍆', '🥬', '🍓', '🎃'];
+const PLOTS = 3;
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d = '') { try { return localStorage.getItem('myfarm.' + k) ?? d; } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem('myfarm.' + k, v); } catch (_) {} },
+};
+
+let state = { records: [], goal: null };
+
+// ---------- データの読み書き ----------
+function apiUrl() { return store.get('api') || DEFAULT_API_URL; }
+function apiKey() { return store.get('key'); }
+function demoMode() { return !apiUrl(); }
+
+async function callApi(method, body) {
+  const url = apiUrl();
+  let res;
+  if (method === 'GET') {
+    res = await fetch(url + (url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(apiKey()));
+  } else {
+    // text/plain にすると Apps Script への POST がブラウザに止められません
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ key: apiKey() }, body)),
+    });
+  }
+  let data;
+  try { data = await res.json(); }
+  catch (_) { throw new Error('保存先から正しい返事がありません（URL と公開設定を確認してください）'); }
+  if (!data.ok) throw new Error(data.error || 'エラーが起きました');
+  return { records: data.records || [], goal: data.goal ?? null };
+}
+
+function demoLoad() {
+  let s = { records: [], goal: null };
+  try { s = JSON.parse(store.get('demo', '')) || s; } catch (_) {}
+  return s;
+}
+function demoSave(s) { store.set('demo', JSON.stringify(s)); return s; }
+
+async function load() {
+  if (demoMode()) return demoLoad();
+  return callApi('GET');
+}
+async function addRecord(weight, memo) {
+  if (demoMode()) {
+    const s = demoLoad();
+    s.records.push({ date: new Date().toISOString(), weight, memo });
+    return demoSave(s);
+  }
+  return callApi('POST', { action: 'add', weight, memo });
+}
+async function setGoal(goal) {
+  if (demoMode()) { const s = demoLoad(); s.goal = goal; return demoSave(s); }
+  return callApi('POST', { action: 'setGoal', goal });
+}
+
+// ---------- 画面の表示 ----------
+function setStatus(text, isError = false) {
+  const el = $('status');
+  el.textContent = text;
+  el.classList.toggle('error', isError);
+}
+function toast(text) {
+  const t = $('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+const fmt = (n) => (n == null || isNaN(n) ? '--.-' : Number(n).toFixed(1));
+
+function progress() {
+  const r = state.records;
+  if (!r.length || state.goal == null) return 0;
+  const start = r[0].weight, now = r[r.length - 1].weight, goal = state.goal;
+  if (start === goal) return now === goal ? 100 : 0;
+  const p = ((start - now) / (start - goal)) * 100;
+  return Math.max(0, Math.min(100, Math.round(p)));
+}
+
+function render() {
+  const r = state.records;
+  const last = r.length ? r[r.length - 1].weight : null;
+  const pct = progress();
+
+  $('current').textContent = fmt(last) + ' kg';
+  $('goal').textContent = fmt(state.goal) + ' kg';
+  $('count').textContent = r.length + ' 回';
+  $('pct').textContent = pct + '%';
+  $('bar').style.width = pct + '%';
+  if (last != null && state.goal != null) {
+    const diff = Math.abs(last - state.goal);
+    $('remain').textContent = pct >= 100 ? '🎉 目標達成！' : '目標まであと ' + diff.toFixed(1) + ' kg';
+  } else {
+    $('remain').textContent = '目標まであと -- kg';
+  }
+
+  // 牧場：達成度10%ごとに仲間が1匹（最初の記録で1匹目）
+  const pasture = $('pasture');
+  pasture.innerHTML = '';
+  const animals = r.length ? Math.min(ANIMALS.length, 1 + Math.floor(pct / 10)) : 0;
+  if (!animals) {
+    pasture.innerHTML = '<div class="empty">記録すると仲間がやってきます</div>';
+  }
+  for (let i = 0; i < animals; i++) {
+    const a = document.createElement('span');
+    a.className = 'animal';
+    a.textContent = ANIMALS[i];
+    const col = i % 5, row = Math.floor(i / 5);
+    a.style.left = (6 + col * 19 + (row ? 9 : 0)) + '%';
+    a.style.top = (row ? 54 : 26) + 'px';
+    a.style.animationDelay = (i * 0.3) + 's';
+    pasture.appendChild(a);
+  }
+
+  // 畑：記録3回で1つ収穫
+  const harvested = Math.floor(r.length / PLOTS);
+  const growing = r.length % PLOTS;
+  const field = $('field');
+  field.innerHTML = '';
+  for (let i = 0; i < PLOTS; i++) {
+    const p = document.createElement('div');
+    p.className = 'plot';
+    p.textContent = i < growing ? (i === growing - 1 ? '🌿' : '🌱') : '';
+    field.appendChild(p);
+  }
+  $('harvest').textContent = '収穫: ' + harvested + '個';
+  $('basket').textContent = Array.from({ length: Math.min(harvested, 40) }, (_, i) => CROPS[i % CROPS.length]).join('')
+    + (harvested > 40 ? ' …' : '');
+
+  renderHistory();
+}
+
+function renderHistory() {
+  const r = state.records;
+  $('historyCard').hidden = !r.length;
+  if (!r.length) return;
+
+  const recent = r.slice(-10).reverse();
+  $('history').innerHTML = '';
+  for (const rec of recent) {
+    const li = document.createElement('li');
+    const d = new Date(rec.date);
+    const ds = isNaN(d) ? rec.date : (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    li.innerHTML = '<span class="d"></span><span class="w"></span><span class="m"></span>';
+    li.children[0].textContent = ds;
+    li.children[1].textContent = fmt(rec.weight) + ' kg';
+    li.children[2].textContent = rec.memo || '';
+    $('history').appendChild(li);
+  }
+
+  // 折れ線グラフ（最近30件）
+  const pts = r.slice(-30);
+  const vals = pts.map((p) => p.weight).concat(state.goal != null ? [state.goal] : []);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  if (max - min < 1) { min -= 0.5; max += 0.5; }
+  const W = 300, H = 90, pad = 8;
+  const x = (i) => pts.length === 1 ? W / 2 : pad + (i * (W - pad * 2)) / (pts.length - 1);
+  const y = (v) => pad + ((max - v) * (H - pad * 2)) / (max - min);
+  let svg = '';
+  if (state.goal != null) {
+    svg += `<line x1="0" x2="${W}" y1="${y(state.goal)}" y2="${y(state.goal)}" stroke="#c9a227" stroke-dasharray="4 4" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  }
+  svg += `<polyline fill="none" stroke="#5f8a3a" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map((p, i) => x(i) + ',' + y(p.weight)).join(' ')}"/>`;
+  $('chart').innerHTML = svg;
+}
+
+// ---------- 操作 ----------
+async function refresh() {
+  setStatus('🌱 農園データを読み込み中...');
+  try {
+    state = await load();
+    render();
+    setStatus(demoMode() ? '🧪 お試しモード（記録はこのブラウザ内だけ。⚙️から保存先を設定できます）' : '');
+  } catch (e) {
+    render();
+    setStatus('⚠️ ' + e.message, true);
+  }
+}
+
+$('record').addEventListener('click', async () => {
+  const w = parseFloat($('weight').value);
+  if (!(w > 0 && w < 500)) { toast('体重を入力してください'); $('weight').focus(); return; }
+  const before = Math.floor(state.records.length / PLOTS);
+  const pctBefore = progress();
+  $('record').disabled = true;
+  setStatus('💧 水やり中...');
+  try {
+    state = await addRecord(w, $('memo').value.trim());
+    $('weight').value = '';
+    $('memo').value = '';
+    render();
+    setStatus(demoMode() ? '🧪 お試しモード（記録はこのブラウザ内だけ）' : '');
+    const after = Math.floor(state.records.length / PLOTS);
+    if (after > before) toast('🎉 収穫しました！ ' + CROPS[(after - 1) % CROPS.length]);
+    else if (Math.floor(progress() / 10) > Math.floor(pctBefore / 10)) toast('🐾 牧場に新しい仲間が来ました！');
+    else toast('💧 記録しました！');
+  } catch (e) {
+    setStatus('⚠️ ' + e.message, true);
+  } finally {
+    $('record').disabled = false;
+  }
+});
+
+$('openSettings').addEventListener('click', () => {
+  $('goalInput').value = state.goal ?? '';
+  $('apiInput').value = store.get('api');
+  $('keyInput').value = store.get('key');
+  $('settings').showModal();
+});
+$('cancelSettings').addEventListener('click', () => $('settings').close());
+$('saveSettings').addEventListener('click', async () => {
+  const oldApi = apiUrl(), oldKey = apiKey();
+  store.set('api', $('apiInput').value.trim());
+  store.set('key', $('keyInput').value.trim());
+  const goal = parseFloat($('goalInput').value);
+  $('settings').close();
+
+  if (apiUrl() !== oldApi || apiKey() !== oldKey) await refresh();
+  if (goal > 0 && goal < 500 && goal !== state.goal) {
+    try {
+      state = await setGoal(goal);
+      render();
+      toast('🎯 目標を設定しました');
+    } catch (e) {
+      setStatus('⚠️ ' + e.message, true);
+    }
+  }
+});
+
+refresh();
+</script>
+</body>
+</html>
