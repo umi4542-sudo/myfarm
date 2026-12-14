@@ -13,22 +13,15 @@ const SHEET_ID = '';
 const RECORD_SHEET = '体重記録';
 const SETTING_SHEET = '設定';
 
-/** 最初に一度だけ実行：合言葉を作ってシートを用意します。合言葉は「実行ログ」に出ます。 */
+/** 最初に一度だけ実行：スプレッドシートに記録用のシートを用意します。 */
 function setup() {
-  const props = PropertiesService.getScriptProperties();
-  let key = props.getProperty('API_KEY');
-  if (!key) {
-    key = Utilities.getUuid().replace(/-/g, '').slice(0, 12);
-    props.setProperty('API_KEY', key);
-  }
   sheet_(RECORD_SHEET, ['日時', '体重(kg)', 'メモ']);
   sheet_(SETTING_SHEET, ['項目', '値']);
-  Logger.log('合言葉: ' + key);
+  Logger.log('準備できました');
 }
 
 function doGet(e) {
   try {
-    checkKey_(e.parameter.key);
     return json_(Object.assign({ ok: true }, load_()));
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -39,7 +32,6 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     const p = JSON.parse(e.postData.contents || '{}');
-    checkKey_(p.key);
     lock.waitLock(10000);
 
     if (p.action === 'add') {
@@ -80,12 +72,6 @@ function sheet_(name, header) {
     s.setFrozenRows(1);
   }
   return s;
-}
-
-function checkKey_(key) {
-  const want = PropertiesService.getScriptProperties().getProperty('API_KEY');
-  if (!want) throw new Error('Apps Script で setup を実行してください');
-  if (key !== want) throw new Error('合言葉が違います');
 }
 
 function load_() {

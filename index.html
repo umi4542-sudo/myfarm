@@ -131,9 +131,7 @@
 
   <label for="apiInput">データ保存先（Apps Script の URL）</label>
   <input id="apiInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
-  <label for="keyInput">合言葉</label>
-  <input id="keyInput" type="password" autocomplete="off" placeholder="Apps Script の setup で表示されたもの">
-  <p class="note">保存先と合言葉はこの端末のブラウザにだけ保存されます。空欄のままだと「お試しモード」になり、記録はこのブラウザ内にだけ残ります。</p>
+  <p class="note">通常は空欄のままで大丈夫です（アプリに書き込み済みの保存先を使います）。</p>
 
   <div class="row">
     <button class="btn-small" id="cancelSettings">キャンセル</button>
@@ -145,7 +143,6 @@
 
 <script>
 // 既定のデータ保存先。ここに Apps Script の URL を書いておくと、設定画面で入力しなくても使えます。
-// （合言葉はここに書かないでください。GitHub に公開されてしまいます）
 const DEFAULT_API_URL = '';
 
 const ANIMALS = ['🐔', '🐑', '🐄', '🐖', '🐐', '🐴', '🦆', '🐇', '🐓', '🦙'];
@@ -162,20 +159,19 @@ let state = { records: [], goal: null };
 
 // ---------- データの読み書き ----------
 function apiUrl() { return store.get('api') || DEFAULT_API_URL; }
-function apiKey() { return store.get('key'); }
 function demoMode() { return !apiUrl(); }
 
 async function callApi(method, body) {
   const url = apiUrl();
   let res;
   if (method === 'GET') {
-    res = await fetch(url + (url.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(apiKey()));
+    res = await fetch(url);
   } else {
     // text/plain にすると Apps Script への POST がブラウザに止められません
     res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.assign({ key: apiKey() }, body)),
+      body: JSON.stringify(body),
     });
   }
   let data;
@@ -360,18 +356,16 @@ $('record').addEventListener('click', async () => {
 $('openSettings').addEventListener('click', () => {
   $('goalInput').value = state.goal ?? '';
   $('apiInput').value = store.get('api');
-  $('keyInput').value = store.get('key');
   $('settings').showModal();
 });
 $('cancelSettings').addEventListener('click', () => $('settings').close());
 $('saveSettings').addEventListener('click', async () => {
-  const oldApi = apiUrl(), oldKey = apiKey();
+  const oldApi = apiUrl();
   store.set('api', $('apiInput').value.trim());
-  store.set('key', $('keyInput').value.trim());
   const goal = parseFloat($('goalInput').value);
   $('settings').close();
 
-  if (apiUrl() !== oldApi || apiKey() !== oldKey) await refresh();
+  if (apiUrl() !== oldApi) await refresh();
   if (goal > 0 && goal < 500 && goal !== state.goal) {
     try {
       state = await setGoal(goal);
