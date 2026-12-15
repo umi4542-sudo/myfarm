@@ -129,6 +129,7 @@
     box-shadow: 0 3px 0 rgba(160,120,40,.25);
   }
   .talk b { color: #e0663a; }
+  .talk small { display: block; margin-top: 3px; font-size: 12px; color: #8a7358; }
   .talk .nametag {
     position: absolute; top: -12px; left: 14px;
     background: #ff9fb2; color: #fff; border: 2px solid #f07a92; border-radius: 999px;
@@ -482,6 +483,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="serifu.js"></script>
 <script>
 // データ保存先（Apps Script のウェブアプリ URL）
 const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwDxCQC_5BmoVELnomCJ2Y_BBAF-vzTNnWSuFEsmOc9OsDQcF98qnAuhK2EuNCZnbXqcA/exec';
@@ -613,6 +615,7 @@ function render(opts = {}) {
 }
 
 function renderPasture(pct, fresh) {
+  const prevStage = shown.stage;
   const g = $('animals');
   g.innerHTML = '';
   const r = state.records;
@@ -633,14 +636,39 @@ function renderPasture(pct, fresh) {
   const next = STAGES.find((x) => pct < x.at);
   let line;
   if (!r.length) line = 'はじめまして！ ぶーちゃんだブー。<br>体重を記録してね！';
-  else if (pct >= 100) line = state.goal != null ? '🎉 目標達成だブー！<br>ジャンボになったよ！' : '🎉 ジャンボになったブー！<br>⚙で目標を決めるともっと楽しいよ！';
   else {
-    const d = r.length >= 2 ? r[r.length - 1].weight - r[r.length - 2].weight : 0;
-    const mood = d < 0 ? 'やったー！ 前より減ってるブー♪' : d === 0 ? 'のんびりいこうブー。' : 'あしたもいっしょにがんばるブー！';
-    line = mood + '<br>あと<b>' + kgToReach(next.at).toFixed(1) + 'kg</b>減ると<b>' + next.name + '</b>になるよ！';
+    const grewNow = fresh && prevStage != null && prevStage !== st.at;
+    line = pickSerifu(pct, st, grewNow);
+    if (next) line += '<br><small>あと<b>' + kgToReach(next.at).toFixed(1) + 'kg</b>減ると<b>' + next.name + '</b>になるよ！</small>';
   }
   talk.innerHTML = '<span class="nametag">' + PIG_NAME + '（' + (r.length ? st.name : 'たまご？') + '）</span>' + line + '<i class="more">▼</i>';
   talk.hidden = false;
+}
+
+// セリフを選ぶ（serifu.js のリストから。同じ日・同じ記録回数なら同じものが出る）
+function pickSerifu(pct, st, grewNow) {
+  const L = typeof SERIFU === 'object' ? SERIFU : {};
+  const r = state.records, n = r.length;
+  const s = streak();
+  const prev = n >= 2 ? r[n - 2] : null, cur = r[n - 1];
+  const gapDays = prev ? Math.round((new Date(dayKey(cur.date)) - new Date(dayKey(prev.date))) / 864e5) : 0;
+  const seed = dayKey(new Date()) + '#' + n;
+  let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+
+  let list;
+  if (n === 1) list = L.first;
+  else if (pct >= 100 && state.goal != null) list = L.goal;
+  else if (grewNow) list = L.growUp;
+  else if (gapDays >= 3) list = L.comeback;
+  else if (s >= 3 && h % 3 === 0) list = L.streak;
+  else {
+    const d = cur.weight - prev.weight;
+    list = d < 0 ? L.down : d === 0 ? L.same : L.up;
+  }
+  if (!list || !list.length) list = ['いっしょにがんばろうブー！'];
+  const text = list[h % list.length];
+  const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  return esc(text.replace(/\{streak\}/g, s).replace(/\{stage\}/g, st.name).replace(/\{days\}/g, gapDays));
 }
 
 function rain() {
