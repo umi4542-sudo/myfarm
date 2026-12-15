@@ -122,8 +122,20 @@
   }
   .bubble.down::after { bottom: -7px; left: 22px; transform: rotate(45deg); }
   .bubble.up::after { top: -7px; left: 24px; transform: rotate(-135deg); }
-  #moodBubble { top: 4%; left: 48%; text-align: center; }
-  #nextBubble { bottom: 4%; right: 3%; }
+    .talk {
+    position: absolute; z-index: 3; left: 3%; right: 3%; top: 3%;
+    background: rgba(255,253,244,.96); border: 3px solid #f2d68a; border-radius: 22px;
+    padding: 16px 14px 9px; font-size: 13.5px; font-weight: 700; line-height: 1.5; color: #5a4632;
+    box-shadow: 0 3px 0 rgba(160,120,40,.25);
+  }
+  .talk b { color: #e0663a; }
+  .talk .nametag {
+    position: absolute; top: -12px; left: 14px;
+    background: #ff9fb2; color: #fff; border: 2px solid #f07a92; border-radius: 999px;
+    padding: 1px 12px; font-size: 12.5px; font-weight: 900; letter-spacing: .03em;
+  }
+  .talk .more { position: absolute; right: 12px; bottom: 4px; font-style: normal; font-size: 10px; color: #f0b44a; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
   #harvestBubble { top: 3%; right: 3%; text-align: center; max-width: 34%; }
   .ship {
     position: absolute; right: 4%; bottom: 4%; z-index: 3;
@@ -226,141 +238,81 @@
       <stop offset="0" stop-color="#9fd3ee"/><stop offset="1" stop-color="#6fb5dc"/>
     </linearGradient>
 
-    <!-- ひよこ -->
-    <g id="chick-b"><ellipse cx="32" cy="39" rx="17" ry="14"/><circle cx="22" cy="23" r="11"/><path d="M46 35 L57 29 L51 42Z"/></g>
-    <symbol id="a-chick" viewBox="0 0 60 60" overflow="visible">
-      <path d="M27 51 l-2 6 M37 51 l2 6" stroke="#e58a2b" stroke-width="2.4" stroke-linecap="round"/>
-      <use href="#chick-b" stroke="#6a4a2c" stroke-width="3.2"/><use href="#chick-b" fill="#ffd94a"/>
-      <path d="M11 20 L3 23.5 L11 27Z" fill="#f29a2e" stroke="#6a4a2c" stroke-width="1.3" stroke-linejoin="round"/>
-      <circle cx="19" cy="21" r="2" fill="#3b2a1a"/><circle cx="18.4" cy="20.3" r=".7" fill="#fff"/>
-      <circle cx="16" cy="27" r="2.6" fill="#ff9f8a" opacity=".55"/>
-      <path d="M30 36 q9 -4 14 5 q-8 5 -14 -5z" fill="#f6c82f" stroke="#6a4a2c" stroke-width="1.2"/>
-      <path d="M20 12 q2 -5 5 -1" fill="none" stroke="#6a4a2c" stroke-width="1.4" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- うさぎ -->
-    <g id="rabbit-b">
-      <ellipse cx="22" cy="12" rx="4.5" ry="12" transform="rotate(-18 22 12)"/><ellipse cx="31" cy="13" rx="4.5" ry="12" transform="rotate(14 31 13)"/>
-      <ellipse cx="42" cy="40" rx="20" ry="13"/><circle cx="21" cy="31" r="12"/><circle cx="62" cy="36" r="5.5"/>
-      <ellipse cx="27" cy="50" rx="7" ry="4"/><ellipse cx="54" cy="51" rx="8" ry="4"/>
+    <!-- ===== ぶた（丸っこいオリジナルデザイン） ===== -->
+    <radialGradient id="pigSkin" cx=".42" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffe9ec"/><stop offset=".55" stop-color="#ffcdd5"/><stop offset="1" stop-color="#f6aebb"/>
+    </radialGradient>
+    <radialGradient id="pigBody" cx=".45" cy=".25" r=".85">
+      <stop offset="0" stop-color="#ffe3e7"/><stop offset="1" stop-color="#f4a9b7"/>
+    </radialGradient>
+    <g id="pig-g">
+      <ellipse cx="40" cy="77" rx="21" ry="3.6" fill="#5b7a2a" opacity=".18"/>
+      <!-- しっぽ -->
+      <path d="M58 60 q7 -1 6 -6 q-1 -4 -4 -2 q-2 2 1 4" fill="none" stroke="#e8909f" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- からだと足 -->
+      <rect x="25.5" y="64" width="10" height="12" rx="5" fill="#f6aebb" stroke="#e48f9f" stroke-width="1.3"/>
+      <rect x="44.5" y="64" width="10" height="12" rx="5" fill="#f6aebb" stroke="#e48f9f" stroke-width="1.3"/>
+      <ellipse cx="40" cy="60" rx="19" ry="14" fill="url(#pigBody)" stroke="#e48f9f" stroke-width="1.4"/>
+      <ellipse cx="40" cy="64" rx="10" ry="7" fill="#fff1f3" opacity=".7"/>
+      <!-- 耳 -->
+      <path d="M17 24 Q9 6 25 9 Q31 13 29 21Z" fill="#f7b3c0" stroke="#e48f9f" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M63 24 Q71 6 55 9 Q49 13 51 21Z" fill="#f7b3c0" stroke="#e48f9f" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M19 20 Q15 11 24 12 Q27 15 26 19Z" fill="#f08ea2" opacity=".6"/>
+      <path d="M61 20 Q65 11 56 12 Q53 15 54 19Z" fill="#f08ea2" opacity=".6"/>
+      <!-- 頭 -->
+      <ellipse cx="40" cy="36" rx="26" ry="22.5" fill="url(#pigSkin)" stroke="#e48f9f" stroke-width="1.5"/>
+      <ellipse cx="32" cy="22" rx="9" ry="4.2" fill="#fff" opacity=".45" transform="rotate(-12 32 22)"/>
+      <!-- 目 -->
+      <ellipse cx="29.5" cy="34" rx="2.9" ry="3.7" fill="#3a2a2a"/><ellipse cx="50.5" cy="34" rx="2.9" ry="3.7" fill="#3a2a2a"/>
+      <circle cx="30.6" cy="32.6" r="1.1" fill="#fff"/><circle cx="51.6" cy="32.6" r="1.1" fill="#fff"/>
+      <!-- ほっぺ -->
+      <ellipse cx="22" cy="43" rx="5" ry="3.2" fill="#ff8aa0" opacity=".45"/><ellipse cx="58" cy="43" rx="5" ry="3.2" fill="#ff8aa0" opacity=".45"/>
+      <!-- 鼻と口 -->
+      <ellipse cx="40" cy="43.5" rx="9.5" ry="6.8" fill="#ffb3c0" stroke="#e48f9f" stroke-width="1.3"/>
+      <ellipse cx="38" cy="41.5" rx="4" ry="1.6" fill="#fff" opacity=".45"/>
+      <ellipse cx="36.4" cy="44.2" rx="1.6" ry="2.3" fill="#c86b80"/><ellipse cx="43.6" cy="44.2" rx="1.6" ry="2.3" fill="#c86b80"/>
+      <path d="M37 52.4 q3 2.6 6 0" fill="none" stroke="#b85c70" stroke-width="1.5" stroke-linecap="round"/>
     </g>
-    <symbol id="a-rabbit" viewBox="0 0 70 60" overflow="visible">
-      <use href="#rabbit-b" stroke="#6a4a2c" stroke-width="3.2"/><use href="#rabbit-b" fill="#fbf4e7"/>
-      <ellipse cx="22" cy="13" rx="2" ry="8" transform="rotate(-18 22 13)" fill="#f7b8b6"/><ellipse cx="31" cy="14" rx="2" ry="8" transform="rotate(14 31 14)" fill="#f7b8b6"/>
-      <circle cx="16" cy="30" r="2" fill="#3b2a1a"/><circle cx="15.4" cy="29.3" r=".7" fill="#fff"/>
-      <ellipse cx="10.2" cy="33" rx="1.8" ry="1.4" fill="#ef8f93"/>
-      <circle cx="17" cy="36" r="2.8" fill="#ff9f8a" opacity=".45"/>
-      <path d="M36 45 q6 3 10 -1" fill="none" stroke="#c9b9a3" stroke-width="1.3"/>
-    </symbol>
-
-    <!-- アヒル -->
-    <g id="duck-b"><ellipse cx="33" cy="31" rx="20" ry="11"/><circle cx="17" cy="17" r="9"/><path d="M14 22 q4 10 12 10 L20 28Z"/><path d="M50 27 L58 21 L54 34Z"/></g>
-    <symbol id="a-duck" viewBox="0 0 60 50" overflow="visible">
-      <use href="#duck-b" stroke="#6a4a2c" stroke-width="3"/><use href="#duck-b" fill="#ffffff"/>
-      <path d="M9 16 q-6 0 -7 3 q3 2 8 1z" fill="#f29a2e" stroke="#6a4a2c" stroke-width="1.2"/>
-      <circle cx="15" cy="15" r="1.7" fill="#3b2a1a"/>
-      <path d="M30 28 q8 -4 14 2 q-7 5 -14 -2z" fill="#eef2f5" stroke="#6a4a2c" stroke-width="1.1"/>
-      <path d="M8 44 q6 -3 12 0 M30 45 q7 -3 14 0" fill="none" stroke="#4f9fc9" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <!-- ねこ（じょうろ） -->
-    <g id="cat-b">
-      <rect x="31" y="44" width="7" height="14" rx="3"/><rect x="51" y="44" width="7" height="14" rx="3"/>
-      <ellipse cx="45" cy="40" rx="18" ry="12"/>
-      <path d="M13 16 L14 3 L23 12Z"/><path d="M27 11 L35 2 L37 15Z"/>
-      <circle cx="24" cy="23" r="13"/>
+    <!-- おしゃれ小物 -->
+    <g id="acc-leaf">
+      <path d="M40 14 q1 -6 3 -8" fill="none" stroke="#5f8f2f" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M42 8 q8 -6 14 -2 q-6 7 -14 2z" fill="#8cc152" stroke="#4f7a28" stroke-width="1.1"/>
     </g>
-    <symbol id="a-cat" viewBox="0 0 80 70" overflow="visible">
-      <path d="M58 38 q16 -4 14 -24" fill="none" stroke="#6a4a2c" stroke-width="8" stroke-linecap="round"/>
-      <path d="M58 38 q16 -4 14 -24" fill="none" stroke="#f3a85a" stroke-width="4.6" stroke-linecap="round"/>
-      <use href="#cat-b" stroke="#6a4a2c" stroke-width="3"/><use href="#cat-b" fill="#f3a85a"/>
-      <path d="M44 30 q3 6 0 12 M51 31 q3 6 0 11 M37 31 q2 5 0 10 M20 12 q4 3 8 0" fill="none" stroke="#d9802f" stroke-width="2" stroke-linecap="round"/>
-      <path d="M16 9 L17 6 L20 10Z M29 9 L33 5 L34 11Z" fill="#f7b8b6"/>
-      <circle cx="18" cy="23" r="2" fill="#3b2a1a"/><circle cx="28" cy="23" r="2" fill="#3b2a1a"/>
-      <path d="M21.5 27 l1.5 1.2 l1.5 -1.2z" fill="#ef8f93"/>
-      <path d="M20 30 q3 2 3 -1 q0 3 3 1" fill="none" stroke="#6a4a2c" stroke-width="1.1"/>
-      <circle cx="15" cy="28" r="2.6" fill="#ff9f8a" opacity=".45"/>
-      <!-- じょうろ -->
-      <g transform="translate(-4 34)">
-        <path d="M14 6 q-6 -12 2 -12" fill="none" stroke="#5b7d95" stroke-width="2.4"/>
-        <rect x="8" y="4" width="16" height="15" rx="3" fill="#7fb3d1" stroke="#4b6578" stroke-width="1.5"/>
-        <path d="M8 10 L-6 2" stroke="#4b6578" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M8 10 L-6 2" stroke="#7fb3d1" stroke-width="1.6" stroke-linecap="round"/>
-        <g fill="#6db6e3"><circle class="drop" cx="-9" cy="5" r="1.6"/><circle class="drop" cx="-11" cy="9" r="1.4" style="animation-delay:.4s"/><circle class="drop" cx="-8" cy="12" r="1.3" style="animation-delay:.8s"/></g>
+    <g id="acc-ribbon">
+      <path d="M56 14 l-8 -6 q-2 6 0 11z M56 14 l9 -6 q2 6 0 11z" fill="#ff6b81" stroke="#d94a64" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="56" cy="14" r="3" fill="#ff8597" stroke="#d94a64" stroke-width="1.1"/>
+    </g>
+    <g id="acc-hat">
+      <ellipse cx="40" cy="17" rx="25" ry="6.5" fill="#f3d48a" stroke="#c9a14d" stroke-width="1.4"/>
+      <path d="M27 17 q0 -14 13 -14 q13 0 13 14z" fill="#f7dd9c" stroke="#c9a14d" stroke-width="1.4"/>
+      <path d="M27.5 13.5 q12.5 4 25 0 l.3 3.2 q-12.8 4 -25.6 0z" fill="#e85a5a"/>
+      <path d="M22 18 q18 5 36 0" fill="none" stroke="#e0bd6a" stroke-width="1"/>
+    </g>
+    <g id="acc-bandana">
+      <path d="M24 52 q16 8 32 0 l-3 6 q-13 6 -26 0z" fill="#5fa8e0" stroke="#3b7fb8" stroke-width="1.2"/>
+      <path d="M34 56 l6 11 l6 -11z" fill="#5fa8e0" stroke="#3b7fb8" stroke-width="1.2" stroke-linejoin="round"/>
+      <g fill="#fff"><circle cx="31" cy="56" r="1"/><circle cx="40" cy="59" r="1"/><circle cx="49" cy="56" r="1"/><circle cx="40" cy="64" r=".9"/></g>
+    </g>
+    <g id="acc-crown">
+      <g stroke="#e48f9f" stroke-width=".8">
+        <circle cx="22" cy="20" r="3.6" fill="#fff"/><circle cx="30" cy="15" r="3.6" fill="#ffd94a"/><circle cx="40" cy="13.5" r="3.8" fill="#ff9fc0"/><circle cx="50" cy="15" r="3.6" fill="#b9a5f2"/><circle cx="58" cy="20" r="3.6" fill="#fff"/>
       </g>
-      <circle cx="30" cy="44" r="5" fill="#f3a85a" stroke="#6a4a2c" stroke-width="1.6"/>
-    </symbol>
-
-    <!-- ぶた（手押し車） -->
-    <g id="pig-b"><ellipse cx="42" cy="34" rx="19" ry="14"/><path d="M13 14 L11 3 L22 10Z"/><path d="M27 10 L35 1 L36 14Z"/><circle cx="24" cy="25" r="14"/><ellipse cx="11" cy="29" rx="6.5" ry="5.5"/></g>
-    <symbol id="a-pig" viewBox="0 0 84 74" overflow="visible">
-      <path d="M61 30 q7 -2 5 -7 q-3 -2 -3 2" fill="none" stroke="#6a4a2c" stroke-width="1.6" stroke-linecap="round"/>
-      <use href="#pig-b" stroke="#6a4a2c" stroke-width="3"/><use href="#pig-b" fill="#f8bcc0"/>
-      <ellipse cx="11" cy="29" rx="6.5" ry="5.5" fill="#f19ba3" stroke="#6a4a2c" stroke-width="1.3"/>
-      <ellipse cx="9" cy="29" rx="1.2" ry="1.8" fill="#8a4a4f"/><ellipse cx="13" cy="29" rx="1.2" ry="1.8" fill="#8a4a4f"/>
-      <circle cx="20" cy="20" r="2" fill="#3b2a1a"/><circle cx="29" cy="21" r="2" fill="#3b2a1a"/>
-      <circle cx="21" cy="33" r="3" fill="#ff8f8f" opacity=".45"/>
-      <path d="M14 8 L14 6 L18 9Z M30 8 L33 5 L33 10Z" fill="#ef9aa3"/>
-      <path d="M44 22 q8 -6 14 2 l-2 8 q-6 -4 -12 0z" fill="#c99b5d" stroke="#6a4a2c" stroke-width="1.4"/>
-      <!-- 手押し車 -->
-      <path d="M8 44 L64 42 L58 60 L16 62Z" fill="#b97f45" stroke="#6a4a2c" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M12 50 L61 48" stroke="#9a6533" stroke-width="1.6"/>
-      <path d="M62 44 L82 34" stroke="#6a4a2c" stroke-width="4" stroke-linecap="round"/><path d="M62 44 L82 34" stroke="#b97f45" stroke-width="2" stroke-linecap="round"/>
-      <path d="M52 61 l4 10" stroke="#6a4a2c" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="20" cy="64" r="8" fill="#5a4030" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="20" cy="64" r="3" fill="#a08060"/>
-    </symbol>
-
-    <!-- うま -->
-    <g id="horse-b">
-      <rect x="33" y="38" width="6" height="24" rx="2.5"/><rect x="42" y="38" width="6" height="24" rx="2.5"/>
-      <rect x="62" y="38" width="6" height="24" rx="2.5"/><rect x="70" y="38" width="6" height="23" rx="2.5"/>
-      <ellipse cx="54" cy="33" rx="24" ry="13"/>
-      <path d="M30 34 L20 14 L32 8 L42 28Z"/>
-      <ellipse cx="17" cy="17" rx="13" ry="7.5" transform="rotate(30 17 17)"/>
-      <path d="M26 7 L27 0 L31 7Z"/>
+      <g fill="#ffd94a"><circle cx="22" cy="20" r="1.2"/><circle cx="40" cy="13.5" r="1.3"/><circle cx="58" cy="20" r="1.2"/></g>
+      <g fill="#fff"><circle cx="30" cy="15" r="1.2"/><circle cx="50" cy="15" r="1.2"/></g>
+      <path d="M26 18 q-3 -4 1 -5 M46 13 q3 -4 5 -1" fill="none" stroke="#6fae3a" stroke-width="1.3"/>
     </g>
-    <symbol id="a-horse" viewBox="0 0 90 70" overflow="visible">
-      <path d="M77 28 q12 6 6 26" fill="none" stroke="#5c3518" stroke-width="6" stroke-linecap="round"/>
-      <use href="#horse-b" stroke="#5c3a22" stroke-width="3"/><use href="#horse-b" fill="#b87a47"/>
-      <path d="M28 4 q8 4 10 14 q4 8 4 14 q-6 -4 -10 -10 q-6 -6 -4 -18z" fill="#6b3f22"/>
-      <g fill="#5a3a22"><rect x="33" y="58" width="6" height="4" rx="1"/><rect x="42" y="58" width="6" height="4" rx="1"/><rect x="62" y="58" width="6" height="4" rx="1"/><rect x="70" y="57" width="6" height="4" rx="1"/></g>
-      <ellipse cx="9" cy="24" rx="4" ry="3.2" fill="#d6a37a"/>
-      <circle cx="17" cy="14" r="1.9" fill="#2b1a10"/>
-      <circle cx="8" cy="23" r=".9" fill="#5a3a22"/>
-    </symbol>
-
-    <!-- ひつじ -->
-    <g id="sheep-b">
-      <circle cx="28" cy="24" r="10"/><circle cx="40" cy="20" r="10"/><circle cx="52" cy="25" r="9"/>
-      <circle cx="30" cy="36" r="10"/><circle cx="44" cy="37" r="10"/><circle cx="54" cy="33" r="8"/>
+    <g id="acc-scarf">
+      <path d="M23 52 q17 9 34 0 l-1 5 q-16 8 -32 0z" fill="#ffd94a" stroke="#d9a92a" stroke-width="1.2"/>
+      <path d="M50 56 l4 10 l5 -3 l-4 -8z" fill="#ffd94a" stroke="#d9a92a" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M28 55 l1 3 M34 57 l1 3 M40 58 v3 M46 57 l-1 3" stroke="#e85a5a" stroke-width="1.4"/>
     </g>
-    <symbol id="a-sheep" viewBox="0 0 70 55" overflow="visible">
-      <g fill="#4a3a30"><rect x="28" y="40" width="5" height="13" rx="2"/><rect x="47" y="40" width="5" height="13" rx="2"/></g>
-      <use href="#sheep-b" stroke="#6a4a2c" stroke-width="3"/><use href="#sheep-b" fill="#fdfbf5"/>
-      <ellipse cx="8" cy="22" rx="5" ry="3" fill="#5e4c40" transform="rotate(-20 8 22)"/>
-      <ellipse cx="15" cy="27" rx="8" ry="10" fill="#6b5a4d" stroke="#3e3028" stroke-width="1.5"/>
-      <circle cx="12" cy="25" r="1.6" fill="#fff"/><circle cx="18" cy="25" r="1.6" fill="#fff"/>
-      <path d="M13 32 q2 1.5 4 0" fill="none" stroke="#e2c9b8" stroke-width="1.2"/>
-      <circle cx="18" cy="18" r="5" fill="#fdfbf5" stroke="#6a4a2c" stroke-width="1.4"/>
-    </symbol>
-
-    <!-- うし -->
-    <g id="cow-b">
-      <rect x="40" y="38" width="7" height="20" rx="3"/><rect x="70" y="38" width="7" height="20" rx="3"/>
-      <rect x="30" y="18" width="52" height="28" rx="13"/>
-      <rect x="6" y="10" width="28" height="28" rx="11"/>
-    </g>
-    <symbol id="a-cow" viewBox="0 0 90 65" overflow="visible">
-      <path d="M82 26 q6 10 2 22" fill="none" stroke="#3b2a1a" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M9 12 q-6 -6 -4 -10 M31 12 q6 -6 4 -10" fill="none" stroke="#c9b48a" stroke-width="3.6" stroke-linecap="round"/>
-      <use href="#cow-b" stroke="#3b2a1a" stroke-width="3"/><use href="#cow-b" fill="#ffffff"/>
-      <g fill="#3a2e28"><ellipse cx="52" cy="26" rx="8" ry="6"/><ellipse cx="70" cy="34" rx="6" ry="5"/><ellipse cx="62" cy="20" rx="4" ry="3"/><ellipse cx="28" cy="16" rx="5" ry="4"/></g>
-      <ellipse cx="20" cy="32" rx="12" ry="7" fill="#f6b9b9" stroke="#3b2a1a" stroke-width="1.3"/>
-      <circle cx="16" cy="32" r="1.3" fill="#8a4a4f"/><circle cx="24" cy="32" r="1.3" fill="#8a4a4f"/>
-      <circle cx="13" cy="21" r="2" fill="#2b1a10"/><circle cx="27" cy="21" r="2" fill="#2b1a10"/>
-      <ellipse cx="3" cy="17" rx="5" ry="3" fill="#fff" stroke="#3b2a1a" stroke-width="1.4"/><ellipse cx="37" cy="17" rx="5" ry="3" fill="#fff" stroke="#3b2a1a" stroke-width="1.4"/>
-      <circle cx="58" cy="47" r="4" fill="#f6b9b9" stroke="#3b2a1a" stroke-width="1"/>
-    </symbol>
+    <symbol id="pig-leaf" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/><use href="#acc-leaf"/></symbol>
+    <symbol id="pig-ribbon" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/><use href="#acc-ribbon"/></symbol>
+    <symbol id="pig-hat" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/><use href="#acc-hat"/></symbol>
+    <symbol id="pig-bandana" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/><use href="#acc-bandana"/></symbol>
+    <symbol id="pig-plain" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/></symbol>
+    <symbol id="pig-crown" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/><use href="#acc-crown"/></symbol>
+    <symbol id="pig-scarf" viewBox="0 0 80 80" overflow="visible"><use href="#pig-g"/><use href="#acc-scarf"/></symbol>
 
     <!-- 花 -->
     <symbol id="flower" viewBox="0 0 10 10" overflow="visible">
@@ -509,6 +461,24 @@
       <ellipse cx="62" cy="152" rx="52" ry="21" fill="url(#water)" stroke="#5f9bbf" stroke-width="2"/>
       <g fill="#7db347" stroke="#4f7a28" stroke-width="1"><path d="M30 150 a7 4 0 1 1 6 3 l-6 -3z"/><path d="M88 160 a6 3.5 0 1 1 5 3 l-5 -3z"/></g>
       <g fill="none" stroke="#5f8f2f" stroke-width="2" stroke-linecap="round"><path d="M14 140 v-14 M18 142 v-18 M108 138 v-12"/></g>
+      <!-- まるい木 -->
+      <g id="trees">
+        <g transform="translate(118 92)">
+          <rect x="-5" y="10" width="10" height="22" rx="4" fill="#9a6a3e" stroke="#6e4423" stroke-width="1.6"/>
+          <circle r="24" fill="#6fb847" stroke="#4f8a2c" stroke-width="2"/>
+          <circle cx="-8" cy="-8" r="10" fill="#8fd062" opacity=".8"/>
+          <g fill="#ff8a3d" stroke="#c9601e" stroke-width="1"><circle cx="-10" cy="6" r="4"/><circle cx="9" cy="-4" r="4"/><circle cx="6" cy="12" r="4"/></g>
+        </g>
+        <g transform="translate(338 168)">
+          <rect x="-5" y="10" width="10" height="22" rx="4" fill="#9a6a3e" stroke="#6e4423" stroke-width="1.6"/>
+          <circle r="22" fill="#6fb847" stroke="#4f8a2c" stroke-width="2"/>
+          <circle cx="-7" cy="-8" r="9" fill="#8fd062" opacity=".8"/>
+          <g fill="#ff5a6a" stroke="#c23a48" stroke-width="1"><circle cx="-9" cy="5" r="3.6"/><circle cx="8" cy="-3" r="3.6"/><circle cx="4" cy="11" r="3.6"/></g>
+        </g>
+      </g>
+      <g fill="none" stroke="#7fb04a" stroke-width="2" stroke-linecap="round">
+        <path d="M60 196 l3 -7 l3 7 M226 176 l3 -7 l3 7 M280 216 l3 -7 l3 7 M128 214 l3 -7 l3 7 M36 116 l3 -7 l3 7"/>
+      </g>
       <!-- 花 -->
       <g>
         <use href="#flower" x="122" y="118" width="7" height="7" color="#ffffff"/>
@@ -522,10 +492,14 @@
       </g>
       <!-- 看板 -->
       <g id="pigSign">
-        <path d="M100 232 V256" stroke="#7d4f27" stroke-width="4"/>
-        <rect x="64" y="206" width="74" height="26" rx="4" fill="#d9a86c" stroke="#7d4f27" stroke-width="2" transform="rotate(-6 101 220)"/>
-        <text x="101" y="223" text-anchor="middle" font-size="10.5" font-weight="900" fill="#4b2e15" transform="rotate(-6 101 220)">ぶたの遊び場</text>
+        <path d="M146 76 l12 -10 M206 76 l-12 -10" stroke="#8a6a43" stroke-width="1.4"/>
+        <rect x="140" y="74" width="72" height="24" rx="5" fill="#d9a86c" stroke="#7d4f27" stroke-width="2"/>
+        <circle cx="146" cy="86" r="1.6" fill="#7d4f27"/><circle cx="206" cy="86" r="1.6" fill="#7d4f27"/>
+        <text x="176" y="90.5" text-anchor="middle" font-size="11.5" font-weight="900" fill="#4b2e15">ぶたの遊び場</text>
       </g>
+      <!-- どろんこ -->
+      <ellipse cx="178" cy="226" rx="40" ry="10" fill="#a07850" opacity=".75"/>
+      <ellipse cx="172" cy="223" rx="14" ry="3" fill="#c49a6c" opacity=".7"/>
       <!-- 動物（記録に応じて表示） -->
       <g id="animals"></g>
       <!-- 手前の柵 -->
@@ -544,8 +518,7 @@
         </g>
       </g>
     </svg>
-    <div class="bubble down" id="moodBubble" hidden></div>
-    <div class="bubble up" id="nextBubble"></div>
+    <div class="talk" id="moodBubble" hidden></div>
   </div>
 
   <!-- 畑 -->
@@ -557,10 +530,9 @@
       <rect x="6" y="8" width="240" height="236" rx="14" fill="#a8774d" stroke="#8a5a34" stroke-width="2"/>
       <g id="plots"></g>
       <g class="pull"><use href="#turnip" x="244" y="40" width="70" height="77"/></g>
-      <path d="M296 84 L350 104" stroke="#b58a52" stroke-width="2.4"/>
-      <g class="pull" style="animation-delay:.05s"><use href="#a-pig" x="300" y="78" width="38" height="34"/></g>
-      <g class="pull" style="animation-delay:.1s"><use href="#a-rabbit" x="318" y="92" width="34" height="29"/></g>
-      <g class="pull" style="animation-delay:.15s"><use href="#a-chick" x="338" y="104" width="22" height="22"/></g>
+      <path d="M296 86 L346 104" stroke="#b58a52" stroke-width="2.4"/>
+      <g class="pull" style="animation-delay:.05s"><use href="#pig-hat" x="296" y="70" width="40" height="40"/></g>
+      <g class="pull" style="animation-delay:.12s"><use href="#pig-plain" x="328" y="88" width="30" height="30"/></g>
       <use href="#stall" x="252" y="134" width="104" height="94"/>
       <use href="#flower" x="252" y="236" width="8" height="8" color="#ffffff"/>
     </svg>
@@ -609,17 +581,16 @@
 // データ保存先（Apps Script のウェブアプリ URL）
 const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwDxCQC_5BmoVELnomCJ2Y_BBAF-vzTNnWSuFEsmOc9OsDQcF98qnAuhK2EuNCZnbXqcA/exec';
 
-// 牧場の仲間：目標への達成度(%)がこの値になるとやってくる
-const ANIMALS = [
-  { id: 'chick',  name: 'ひよこ', at: 0,  x: 92,  y: 140, w: 44, h: 44 },
-  { id: 'rabbit', name: 'うさぎ', at: 10, x: 112, y: 92,  w: 60, h: 51 },
-  { id: 'duck',   name: 'アヒル', at: 20, x: 42,  y: 124, w: 40, h: 33 },
-  { id: 'cat',    name: 'ねこ',   at: 30, x: 196, y: 98,  w: 72, h: 63 },
-  { id: 'pig',    name: 'ぶた',   at: 40, x: 124, y: 168, w: 84, h: 74 },
-  { id: 'horse',  name: 'うま',   at: 55, x: 258, y: 134, w: 90, h: 70 },
-  { id: 'sheep',  name: 'ひつじ', at: 70, x: 14,  y: 170, w: 62, h: 49 },
-  { id: 'cow',    name: 'うし',   at: 85, x: 8,   y: 78,  w: 66, h: 48 },
+// 豚の成長段階：目標への達成度(%)がこの値になると成長する
+const STAGES = [
+  { at: 0,   name: 'こぶた',       look: 'leaf' },
+  { at: 25,  name: 'わんぱくぶた', look: 'bandana' },
+  { at: 50,  name: 'りっぱなぶた', look: 'hat' },
+  { at: 75,  name: 'おおきなぶた', look: 'scarf' },
+  { at: 100, name: 'ジャンボぶた', look: 'crown' },
 ];
+const PIG_NAME = 'ぶーちゃん';
+const stageOf = (pct) => STAGES.filter((st) => pct >= st.at).pop();
 // 畑の 9 区画で育つ作物
 const PLOT_CROPS = ['daikon', 'carrot', 'berry', 'daikon', 'carrot', 'tomato', 'sprout', 'melon', 'berry'];
 const HARVEST_EVERY = 3;
@@ -632,7 +603,7 @@ const store = {
 };
 
 let state = { records: [], goal: null };
-let shown = { animals: new Set(), plots: [] };
+let shown = { stage: null, plots: [] };
 
 // ---------- データの読み書き ----------
 function apiUrl() { return store.get('api') || DEFAULT_API_URL; }
@@ -738,37 +709,33 @@ function render(opts = {}) {
 function renderPasture(pct, fresh) {
   const g = $('animals');
   g.innerHTML = '';
-  const list = (state.records.length ? ANIMALS.filter((a) => pct >= a.at) : [])
-    .slice().sort((a, b) => (a.y + a.h) - (b.y + b.h));
-  for (const a of list) {
-    const isNew = fresh && !shown.animals.has(a.id);
-    const el = useEl('#a-' + a.id, a.x, a.y, a.w, a.h, 'animal' + (isNew ? ' pop' : ''));
-    if (!isNew) el.style.animationDelay = (a.x % 7) * 0.3 + 's';
+  const r = state.records;
+  const st = stageOf(pct);
+  if (r.length) {
+    // 達成度に合わせて 0.62 倍 → 1.6 倍まで大きくなる
+    const size = 70 * (0.62 + 0.98 * pct / 100);
+    const x = 180 - size / 2, y = 228 - size;
+    const grew = fresh && shown.stage !== st.at;
+    const el = useEl('#pig-' + st.look, x, y, size, size, 'animal' + (grew ? ' pop' : ''));
     g.appendChild(el);
   }
-  shown.animals = new Set(list.map((a) => a.id));
-  $('pigSign').style.display = shown.animals.has('pig') ? '' : 'none';
+  shown.stage = r.length ? st.at : null;
   $('pastureScene').classList.toggle('is-party', pct >= 100);
 
-  // ごきげん吹き出し
-  const r = state.records, mood = $('moodBubble');
-  if (r.length >= 2) {
-    const d = r[r.length - 1].weight - r[r.length - 2].weight;
-    const who = shown.animals.has('pig') ? '豚' : 'ひよこ';
-    mood.innerHTML = '今日の' + who + '<br>ごきげん度: ' + (d < 0 ? '✨<b>満腹!</b>' : d === 0 ? '😊<b>のんびり</b>' : '💦<b>そわそわ</b>');
-    mood.hidden = false;
-  } else {
-    mood.hidden = true;
+  // 豚のひとこと（会話ウィンドウ）
+  const talk = $('moodBubble');
+  const next = STAGES.find((x) => pct < x.at);
+  let line;
+  if (!r.length) line = 'はじめまして！ ぶーちゃんだブー。<br>体重を記録してね！';
+  else if (state.goal == null) line = '⚙ 目標を決めると<br>ぼく、大きくなれるブー！';
+  else if (pct >= 100) line = '🎉 目標達成だブー！<br>ジャンボになったよ！';
+  else {
+    const d = r.length >= 2 ? r[r.length - 1].weight - r[r.length - 2].weight : 0;
+    const mood = d < 0 ? 'やったー！ 前より減ってるブー♪' : d === 0 ? 'のんびりいこうブー。' : 'あしたもいっしょにがんばるブー！';
+    line = mood + '<br>あと<b>' + kgToReach(next.at).toFixed(1) + 'kg</b>で<b>' + next.name + '</b>になるよ！';
   }
-
-  // 次の目標の吹き出し
-  const next = ANIMALS.find((a) => pct < a.at);
-  const nb = $('nextBubble');
-  if (!r.length) nb.innerHTML = '体重を記録すると<br>最初の仲間がやってくるよ!';
-  else if (state.goal == null) nb.innerHTML = '⚙ 目標を決めると<br>仲間がどんどん増えるよ!';
-  else if (pct >= 100) nb.innerHTML = '🎉 目標達成!<br>みんなでパーティー中!';
-  else if (next) nb.innerHTML = 'あと<b>' + kgToReach(next.at).toFixed(1) + 'kg</b>で<br>' + next.name + 'がやってくるよ!';
-  else nb.innerHTML = 'あと<b>' + kgToReach(100).toFixed(1) + 'kg</b>で豚たちが<br>パーティーをひらくよ! 🎉';
+  talk.innerHTML = '<span class="nametag">' + PIG_NAME + '（' + (r.length ? st.name : 'たまご？') + '）</span>' + line + '<i class="more">▼</i>';
+  talk.hidden = false;
 }
 
 function renderField(fresh) {
@@ -831,7 +798,7 @@ async function refresh() {
 $('record').addEventListener('click', async () => {
   const w = parseFloat($('weight').value);
   if (!(w > 0 && w < 500)) { toast('体重を入力してください'); $('weight').focus(); return; }
-  const before = { harvested: Math.floor(state.records.length / HARVEST_EVERY), animals: new Set(shown.animals) };
+  const before = { harvested: Math.floor(state.records.length / HARVEST_EVERY), stage: shown.stage };
   $('record').disabled = true;
   rain();
   try {
@@ -839,14 +806,14 @@ $('record').addEventListener('click', async () => {
     $('weight').value = ''; $('memo').value = '';
     render({ fresh: true });
     setStatus(demoMode() ? '🧪 お試しモード（記録はこのブラウザ内だけ）' : '');
-    const newcomer = ANIMALS.find((a) => shown.animals.has(a.id) && !before.animals.has(a.id));
+    const grewUp = before.stage != null && shown.stage !== before.stage ? stageOf(progress()) : null;
     const harvested = Math.floor(state.records.length / HARVEST_EVERY);
     if (harvested > before.harvested) {
       const fs = $('fieldScene');
       fs.classList.remove('pulling'); void fs.offsetWidth; fs.classList.add('pulling');
       toast('🎉 大収穫！ 直売所に出荷しました');
-    } else if (newcomer) {
-      toast('🐾 ' + newcomer.name + 'が牧場にやってきた！');
+    } else if (grewUp) {
+      toast('🐷 ' + PIG_NAME + 'が' + grewUp.name + 'に成長した！');
     } else {
       toast('💧 水やり完了！');
     }
