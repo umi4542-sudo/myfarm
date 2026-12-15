@@ -241,6 +241,27 @@
   }
   @keyframes burst { 0% { transform: scale(.1); opacity: 0; } 10% { opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.15) translateY(6px); opacity: 0; } }
 
+  /* ---------- キープ期・お祝い ---------- */
+  .keep { display: none; }
+  #pastureScene.k3 .keep-k3, #pastureScene.k14 .keep-k14, #pastureScene.k60 .keep-k60, #pastureScene.k100 .keep-k100 { display: inline; }
+  .bar.gold .fill { background: repeating-linear-gradient(-45deg, #f5c542 0 8px, #e8b02a 8px 16px); }
+  .keep-next { margin: 6px 2px 0; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+  .keep-next:empty { display: none; }
+  .keep-next b { color: var(--accent); }
+  .keep-note { font-size: 12px; color: var(--ink-soft); margin-left: 4px; }
+  .cert-btn {
+    border: 2px solid #e0b54a; background: linear-gradient(#fff3c4, #ffe08a); color: #6a4a10;
+    border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 2px 0 #d39e2a;
+  }
+  .confetti { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+  .confetti i { position: absolute; top: -10px; width: 7px; height: 11px; border-radius: 2px; animation: conf 2.8s cubic-bezier(.3,.6,.6,1) forwards; }
+  @keyframes conf { to { transform: translate(var(--dx, 0px), 300px) rotate(720deg); opacity: .9; } }
+  .confetti i.burst { top: auto; width: 4px; height: 4px; border-radius: 50%; animation: burst 1.6s ease-out 3; }
+  #certDialog { width: min(380px, 94vw); padding: 12px; }
+  #certDialog img { display: block; width: 100%; border-radius: 10px; }
+  #certDialog .row { margin-top: 10px; }
+
   .party { display: none; }
   .is-party .party { display: inline; }
 
@@ -457,10 +478,11 @@
       <span id="remain">目標まであと <strong>--</strong> kg</span>
       <span class="streak" id="streak"></span>
     </div>
-    <div class="bar">
+    <div class="bar" id="barBox">
       <div class="fill" id="bar"></div>
       <svg class="vine" id="vine" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 16 q10 -2 16 -8 q6 -6 14 -4" fill="none" stroke="#4f7a28" stroke-width="2"/><path d="M18 8 q2 -8 10 -6 q-2 8 -10 6z" fill="#7db347" stroke="#4f7a28" stroke-width="1"/><path d="M24 14 q8 -4 12 2 q-6 6 -12 -2z" fill="#8cc152" stroke="#4f7a28" stroke-width="1"/></svg>
     </div>
+    <p class="keep-next" id="keepNext"></p>
   </section>
 
   <!-- 牧場 -->
@@ -478,6 +500,12 @@
       <g class="clouds" fill="#fff" opacity=".9">
         <g><ellipse cx="60" cy="24" rx="20" ry="8"/><ellipse cx="72" cy="18" rx="12" ry="9"/><ellipse cx="50" cy="20" rx="9" ry="7"/></g>
         <g><ellipse cx="170" cy="40" rx="16" ry="6"/><ellipse cx="180" cy="35" rx="9" ry="7"/></g>
+      </g>
+      <!-- キープ60日：虹 -->
+      <g class="keep keep-k60" fill="none" stroke-width="4" opacity=".75">
+        <path d="M20 70 A70 56 0 0 1 160 70" stroke="#ff7a7a"/><path d="M24 70 A66 52 0 0 1 156 70" stroke="#ffb85a"/>
+        <path d="M28 70 A62 48 0 0 1 152 70" stroke="#ffe46a"/><path d="M32 70 A58 44 0 0 1 148 70" stroke="#8fd862"/>
+        <path d="M36 70 A54 40 0 0 1 144 70" stroke="#6fc4f2"/><path d="M40 70 A50 36 0 0 1 140 70" stroke="#a88cf2"/>
       </g>
       <g class="hill" fill="#a9cd78"><ellipse cx="40" cy="64" rx="60" ry="22"/><ellipse cx="320" cy="60" rx="70" ry="24"/></g>
       <g class="bush" fill="#8fbe5c" stroke="#6f9a3e" stroke-width="1"><circle cx="18" cy="48" r="14"/><circle cx="34" cy="42" r="12"/><circle cx="346" cy="44" r="13"/><circle cx="232" cy="50" r="10"/></g>
@@ -543,6 +571,29 @@
         <use href="#flower" x="344" y="190" width="7" height="7" color="#c9a8f0"/>
         <use href="#flower" x="110" y="232" width="7" height="7" color="#ffffff"/>
         <use href="#flower" x="248" y="244" width="7" height="7" color="#ffd94a"/>
+      </g>
+      <!-- キープ3日：お花畑 -->
+      <g class="keep keep-k3">
+        <use href="#flower" x="20" y="184" width="9" height="9" color="#ff9fc0"/><use href="#flower" x="32" y="192" width="8" height="8" color="#ffffff"/>
+        <use href="#flower" x="44" y="186" width="9" height="9" color="#ffd94a"/><use href="#flower" x="26" y="200" width="8" height="8" color="#c9a8f0"/>
+        <use href="#flower" x="250" y="196" width="9" height="9" color="#ff9fc0"/><use href="#flower" x="262" y="204" width="8" height="8" color="#ffd94a"/>
+        <use href="#flower" x="276" y="196" width="9" height="9" color="#ffffff"/><use href="#flower" x="288" y="206" width="8" height="8" color="#ff9fc0"/>
+        <use href="#flower" x="150" y="128" width="8" height="8" color="#ffd94a"/><use href="#flower" x="200" y="132" width="8" height="8" color="#ff9fc0"/>
+      </g>
+      <!-- キープ14日：小屋グレードアップ -->
+      <g class="keep keep-k14">
+        <path d="M302 14 V-6" stroke="#8a5a2e" stroke-width="2"/><path d="M303 -6 l18 5 l-18 5z" fill="#ff7a9a" stroke="#d94a6a" stroke-width="1"/>
+        <rect x="290" y="42" width="24" height="6" rx="2" fill="#b5804b" stroke="#6e4423" stroke-width="1.2"/>
+        <g fill="#ff7a9a"><circle cx="294" cy="41" r="2.4"/><circle cx="302" cy="40" r="2.4"/><circle cx="310" cy="41" r="2.4"/></g>
+        <path d="M262 52 q20 8 40 -2 q20 10 44 2" fill="none" stroke="#ffd94a" stroke-width="2"/>
+        <g fill="#ffd94a"><circle cx="272" cy="56" r="2"/><circle cx="292" cy="56" r="2"/><circle cx="312" cy="56" r="2"/><circle cx="332" cy="57" r="2"/></g>
+      </g>
+      <!-- キープ100日：金のトロフィー -->
+      <g class="keep keep-k100" transform="translate(304 182)">
+        <path d="M4 4 q-6 0 -5 8 q1 6 8 6 M24 4 q6 0 5 8 q-1 6 -8 6" fill="none" stroke="#d9a92a" stroke-width="2"/>
+        <path d="M4 0 h20 q0 18 -10 20 q-10 -2 -10 -20z" fill="#ffd94a" stroke="#c98a1a" stroke-width="1.4"/>
+        <rect x="11" y="20" width="6" height="6" fill="#e8b02a"/><rect x="6" y="26" width="16" height="5" rx="1.5" fill="#a87440" stroke="#6e4423"/>
+        <path d="M9 5 q1 8 4 11" fill="none" stroke="#fff6c0" stroke-width="1.6" stroke-linecap="round"/>
       </g>
       <!-- 看板 -->
       <g id="pigSign">
@@ -672,6 +723,7 @@
     <div class="weather" id="weather" aria-hidden="true"></div>
     <div class="rain" id="rain"></div>
     <div class="timechip" id="timechip"></div>
+    <div class="confetti" id="confetti"></div>
   </div>
   <div class="talk" id="moodBubble" hidden></div>
 
@@ -706,6 +758,14 @@
   <div class="row">
     <button class="cancel" id="cancelSettings" type="button">キャンセル</button>
     <button class="save" id="saveSettings" type="button">保存</button>
+  </div>
+</dialog>
+
+<dialog id="certDialog">
+  <img id="certImg" alt="達成証明書">
+  <div class="row">
+    <button class="cancel" id="certClose" type="button">閉じる</button>
+    <button class="save" id="certSave" type="button">画像で保存</button>
   </div>
 </dialog>
 
@@ -797,6 +857,41 @@ function streak() {
   return n;
 }
 
+// ---------- 目標達成とキープ期 ----------
+const KEEP_RANGE = 1.0; // 目標 ±1kg 以内ならキープ成功
+const KEEP_MILESTONES = [
+  { days: 3,   reward: 'お花畑がさいた',            cls: 'k3' },
+  { days: 7,   reward: 'リボンちゃんが遊びに来た',  cls: 'k7' },
+  { days: 14,  reward: '小屋がグレードアップした',  cls: 'k14' },
+  { days: 30,  reward: 'むぎわらくんも遊びに来た',  cls: 'k30' },
+  { days: 60,  reward: '牧場に虹がかかった',        cls: 'k60' },
+  { days: 100, reward: '金のトロフィーをもらった',  cls: 'k100' },
+];
+// はじめて目標体重以下になった記録
+function achievement() {
+  const r = state.records;
+  if (state.goal == null || r.length < 2 || r[0].weight <= state.goal) return null;
+  const i = r.findIndex((x) => x.weight <= state.goal);
+  return i > 0 ? { index: i, rec: r[i], start: r[0] } : null;
+}
+// 達成後、その日の最後の記録が目標 ±1kg に入っていた日数
+function keepInfo() {
+  const a = achievement();
+  if (!a) return null;
+  const byDay = new Map();
+  for (const x of state.records.slice(a.index)) byDay.set(dayKey(x.date), x.weight);
+  let days = 0;
+  for (const w of byDay.values()) if (Math.abs(w - state.goal) <= KEEP_RANGE + 1e-9) days++;
+  const diff = last() - state.goal;
+  const status = diff > KEEP_RANGE + 1e-9 ? 'over' : diff < -KEEP_RANGE - 1e-9 ? 'under' : 'in';
+  return {
+    a, days, status, diff,
+    reached: KEEP_MILESTONES.filter((m) => days >= m.days),
+    next: KEEP_MILESTONES.find((m) => days < m.days) || null,
+  };
+}
+const ymd = (d) => { const x = new Date(d); return x.getFullYear() + '/' + (x.getMonth() + 1) + '/' + x.getDate(); };
+
 // ---------- 表示 ----------
 function setStatus(text, isError = false) { const el = $('status'); el.textContent = text; el.classList.toggle('error', isError); }
 function toast(text) {
@@ -828,10 +923,25 @@ function render(opts = {}) {
   }
   const s = streak();
   $('streak').innerHTML = s >= 2 ? '🔥<b>' + s + '</b>日連続記録中!' : s === 1 ? '🍎今日のごはんOK!' : '';
-  $('bar').style.width = pct + '%';
-  $('vine').style.left = 'calc(' + Math.max(pct, 2) + '% - 16px)';
+  let barPct = pct;
+  const k = keepInfo();
+  $('barBox').classList.toggle('gold', !!k);
+  $('keepNext').innerHTML = '';
+  if (k) {
+    // キープ期の表示
+    const note = k.status === 'in' ? '' : '<small class="keep-note">（目標' + (k.diff > 0 ? '+' : '') + k.diff.toFixed(1) + 'kg）</small>';
+    $('remain').innerHTML = '🏅 キープ <strong>' + k.days + '</strong> 日目' + note;
+    $('streak').innerHTML = '<button class="cert-btn" id="certBtn" type="button">🏅 証明書</button>';
+    barPct = k.next ? Math.round(k.days / k.next.days * 100) : 100;
+    $('keepNext').innerHTML = k.next
+      ? '次のごほうびまで あと<b>' + (k.next.days - k.days) + '日</b>（' + k.next.reward + '）'
+      : '🏆 ごほうびを全部あつめたよ！';
+  }
+  $('bar').style.width = barPct + '%';
+  $('vine').style.left = 'calc(' + Math.max(barPct, 2) + '% - 16px)';
 
-  renderPasture(pct, opts.fresh);
+  renderPasture(k ? 100 : pct, opts.fresh);
+  maybeCelebrate(k);
 
   $('recent').innerHTML = '';
   for (const rec of r.slice(-3).reverse()) {
@@ -858,6 +968,10 @@ function renderPasture(pct, fresh) {
     g.appendChild(el);
   }
   shown.stage = r.length ? st.at : null;
+  const k = keepInfo();
+  KEEP_MILESTONES.forEach((m) => $('pastureScene').classList.toggle(m.cls, !!(k && k.days >= m.days)));
+  if (k && k.days >= 7) g.insertBefore(useEl('#pig-ribbon', 62, 172, 56, 56, 'animal'), g.firstChild);
+  if (k && k.days >= 30) g.insertBefore(useEl('#pig-hat', 240, 174, 56, 56, 'animal'), g.firstChild);
   $('pastureScene').classList.toggle('is-party', pct >= 100);
 
   // 豚のひとこと（会話ウィンドウ）
@@ -868,7 +982,8 @@ function renderPasture(pct, fresh) {
   else {
     const grewNow = fresh && prevStage != null && prevStage !== st.at;
     line = pickSerifu(pct, st, grewNow);
-    if (next) line += '<br><small>あと<b>' + kgToReach(next.at).toFixed(1) + 'kg</b>減ると<b>' + next.name + '</b>になるよ！</small>';
+    if (k) line += '<br><small>' + (k.next ? 'あと<b>' + (k.next.days - k.days) + '日</b>キープで「' + k.next.reward + '」' : 'ごほうびは全部あつめたブー！') + '</small>';
+    else if (next) line += '<br><small>あと<b>' + kgToReach(next.at).toFixed(1) + 'kg</b>減ると<b>' + next.name + '</b>になるよ！</small>';
   }
   talk.innerHTML = '<span class="nametag">' + PIG_NAME + '（' + (r.length ? st.name : 'たまご？') + '）</span>' + line + '<i class="more">▼</i>';
   talk.hidden = false;
@@ -968,11 +1083,14 @@ function pickSerifu(pct, st, grewNow) {
   const seed = dayKey(new Date()) + '#' + n;
   let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
 
+  const kp = keepInfo();
   let list;
   if (n === 1) list = L.first;
-  else if (pct >= 100 && state.goal != null) list = L.goal;
+  else if (kp && kp.a.index === n - 1) list = L.goal;
+  else if (kp && kp.status === 'in' && KEEP_MILESTONES.some((m) => m.days === kp.days) && L.keep) list = L.keep.milestone;
   else if (grewNow) list = L.growUp;
   else if (gapDays >= 3) list = L.comeback;
+  else if (kp && L.keep && h % 3 !== 1) list = L.keep[kp.status];
   else if (eventOf() && L.event && L.event[eventOf().id] && h % 3 !== 0) list = L.event[eventOf().id];
   else if (s >= 3 && h % 3 === 0) list = L.streak;
   else if (h % 4 === 1 && L.kisetsu && L.kisetsu[seasonOf()]) list = L.kisetsu[seasonOf()];
@@ -982,10 +1100,135 @@ function pickSerifu(pct, st, grewNow) {
   }
   if (!list || !list.length) list = ['いっしょにがんばろうブー！'];
   const greet = L.aisatsu && L.aisatsu[timeOfDay()] ? L.aisatsu[timeOfDay()] : [];
+  const ms = kp ? KEEP_MILESTONES.filter((m) => m.days <= kp.days).pop() : null;
   const text = (greet.length ? greet[(h >> 3) % greet.length] + ' ' : '') + list[h % list.length];
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  return esc(text.replace(/\{streak\}/g, s).replace(/\{stage\}/g, st.name).replace(/\{days\}/g, gapDays));
+  return esc(text.replace(/\{keep\}/g, kp ? kp.days : 0).replace(/\{reward\}/g, ms ? ms.reward : '').replace(/\{streak\}/g, s).replace(/\{stage\}/g, st.name).replace(/\{days\}/g, gapDays));
 }
+
+// ---------- 達成のお祝い ----------
+function maybeCelebrate(k) {
+  if (!k) return;
+  const key = 'celebrated:' + k.a.rec.date + ':' + state.goal;
+  if (store.get(key)) return;
+  // 達成から 3 日以内だけお祝い（別の端末で後から開いたときに出続けないように）
+  if (Date.now() - new Date(k.a.rec.date).getTime() > 3 * 864e5) { store.set(key, '1'); return; }
+  store.set(key, '1');
+  celebrate();
+}
+function celebrate() {
+  const box = $('confetti');
+  box.innerHTML = '';
+  const colors = ['#ff6b81', '#ffd94a', '#7dd3ff', '#b9f27a', '#ff9a3d', '#d6a5ff'];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('i');
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[i % colors.length];
+    c.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    c.style.animationDelay = Math.random() * 1.2 + 's';
+    box.appendChild(c);
+  }
+  for (let i = 0; i < 5; i++) {
+    const b = document.createElement('i');
+    b.className = 'burst';
+    const c = colors[i % colors.length];
+    b.style.left = (12 + i * 18) + '%'; b.style.top = (8 + Math.random() * 18) + '%'; b.style.color = c;
+    b.style.boxShadow = Array.from({ length: 14 }, (_, j) => { const a = j / 14 * Math.PI * 2; return Math.round(Math.cos(a) * 26) + 'px ' + Math.round(Math.sin(a) * 26) + 'px 0 1px ' + c; }).join(',');
+    b.style.animationDelay = (i * 0.35) + 's';
+    box.appendChild(b);
+  }
+  setTimeout(() => { box.innerHTML = ''; }, 6500);
+  setTimeout(() => toast('🎉 目標達成おめでとう！'), 300);
+  setTimeout(() => openCertificate(), 2400);
+}
+
+// ---------- 達成証明書（画像） ----------
+function pigImage(look) {
+  const ids = ['pigSkin', 'pigBody', 'pig-g', 'acc-' + look, 'flower'];
+  const defs = ids.map((id) => { const el = document.getElementById(id); return el ? el.outerHTML : ''; }).join('');
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -20 92 104" width="552" height="624"><defs>' + defs +
+    '</defs><use href="#pig-g"/><use href="#acc-' + look + '"/></svg>';
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  return img.decode().then(() => img);
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+async function drawCertificate() {
+  const k = keepInfo();
+  if (!k) return null;
+  try { await document.fonts.load('900 40px "Zen Maru Gothic"'); await document.fonts.load('700 40px "Zen Maru Gothic"'); } catch (_) {}
+  const F = '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif';
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  // 背景と木の額
+  ctx.fillStyle = '#c48e52'; ctx.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 22) { ctx.fillStyle = y % 44 ? 'rgba(255,255,255,.05)' : 'rgba(90,50,20,.06)'; ctx.fillRect(0, y, W, 11); }
+  roundRect(ctx, 44, 44, W - 88, H - 88, 36); ctx.fillStyle = '#fffaf0'; ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = '#7d4f27'; ctx.stroke();
+  roundRect(ctx, 72, 72, W - 144, H - 144, 26); ctx.lineWidth = 3; ctx.strokeStyle = '#e8d3a8'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  // タイトル
+  ctx.fillStyle = '#b07a2a'; ctx.font = '700 30px ' + F; ctx.fillText('C E R T I F I C A T E', W / 2, 160);
+  ctx.fillStyle = '#4b2e15'; ctx.font = '900 104px ' + F; ctx.fillText('達成証明書', W / 2, 272);
+  // ぶーちゃん
+  ctx.fillStyle = '#f6e9c8'; ctx.beginPath(); ctx.ellipse(W / 2, 520, 230, 200, 0, 0, Math.PI * 2); ctx.fill();
+  try { const img = await pigImage('crown'); ctx.drawImage(img, W / 2 - 184, 316, 368, 416); } catch (_) {}
+  // 本文
+  ctx.fillStyle = '#4b2e15'; ctx.font = '900 54px ' + F;
+  ctx.fillText('目標体重 ' + fmt(state.goal) + 'kg を', W / 2, 800);
+  ctx.fillText('みごと達成しました！', W / 2, 870);
+  // 数字の欄
+  const lost = k.a.start.weight - k.a.rec.weight;
+  const days = Math.max(1, Math.round((new Date(dayKey(k.a.rec.date)) - new Date(dayKey(k.a.start.date))) / 864e5));
+  const rows = [
+    ['スタート', fmt(k.a.start.weight) + 'kg', ymd(k.a.start.date)],
+    ['達成', fmt(k.a.rec.weight) + 'kg', ymd(k.a.rec.date)],
+    ['へらした体重', '−' + lost.toFixed(1) + 'kg', ''],
+    ['かかった日数', days + '日', '記録 ' + (k.a.index + 1) + '回'],
+  ];
+  roundRect(ctx, 150, 920, W - 300, 290, 22); ctx.fillStyle = '#fbf1dc'; ctx.fill();
+  rows.forEach((row, i) => {
+    const y = 985 + i * 64;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#7a5f45'; ctx.font = '700 34px ' + F; ctx.fillText(row[0], 196, y);
+    ctx.textAlign = 'right'; ctx.fillStyle = i === 2 ? '#d9662f' : '#4b2e15'; ctx.font = '900 42px ' + F; ctx.fillText(row[1], 700, y);
+    ctx.fillStyle = '#7a5f45'; ctx.font = '700 30px ' + F; ctx.fillText(row[2], 884, y);
+  });
+  // はんこ
+  ctx.save(); ctx.translate(880, 1236); ctx.rotate(-0.15);
+  ctx.strokeStyle = '#d94a4a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#d94a4a'; ctx.textAlign = 'center'; ctx.font = '900 30px ' + F; ctx.fillText('ぶー', 0, -2); ctx.fillText('牧場', 0, 30);
+  ctx.restore();
+  ctx.textAlign = 'left'; ctx.fillStyle = '#7a5f45'; ctx.font = '700 32px ' + F;
+  ctx.fillText(ymd(k.a.rec.date) + '　ぶーちゃん牧場', 150, 1250);
+  return cv;
+}
+let certCanvas = null;
+async function openCertificate() {
+  certCanvas = await drawCertificate();
+  if (!certCanvas) return;
+  try { $('certImg').src = certCanvas.toDataURL('image/png'); }
+  catch (_) { toast('証明書の画像を作れませんでした'); return; }
+  if (!$('certDialog').open) $('certDialog').showModal();
+}
+$('certClose').addEventListener('click', () => $('certDialog').close());
+$('certSave').addEventListener('click', () => {
+  if (!certCanvas) return;
+  certCanvas.toBlob(async (blob) => {
+    const file = new File([blob], 'buchan-certificate.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: '達成証明書' }); return; } catch (_) { return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'buchan-certificate.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+});
+document.addEventListener('click', (e) => { if (e.target && e.target.id === 'certBtn') openCertificate(); });
 
 function rain() {
   const box = $('rain');
@@ -1017,7 +1260,8 @@ async function refresh() {
 $('record').addEventListener('click', async () => {
   const w = parseFloat($('weight').value);
   if (!(w > 0 && w < 500)) { toast('体重を入力してください'); $('weight').focus(); return; }
-  const before = { stage: shown.stage, weight: last() };
+  const kb = keepInfo();
+  const before = { stage: shown.stage, weight: last(), keepReached: kb ? kb.reached.length : 0, achieved: !!kb };
   $('record').disabled = true;
   rain();
   try {
@@ -1026,7 +1270,12 @@ $('record').addEventListener('click', async () => {
     render({ fresh: true });
     setStatus(demoMode() ? '🧪 お試しモード（記録はこのブラウザ内だけ）' : '');
     const grewUp = before.stage != null && shown.stage !== before.stage ? stageOf(progress()) : null;
-    if (grewUp) toast('🐷 ' + PIG_NAME + 'が' + grewUp.name + 'に成長した！');
+    const ka = keepInfo();
+    if (ka && !before.achieved) { /* お祝いが出るのでトーストはそちらに任せる */ }
+    else if (ka && ka.reached.length > before.keepReached) toast('🎉 キープ' + ka.days + '日！ ' + ka.reached[ka.reached.length - 1].reward + '！');
+    else if (ka && ka.status === 'in') toast('🏅 キープ' + ka.days + '日目！ いい調子だブー');
+    else if (ka) toast('🍎 記録したよ。ゆっくり戻していこうブー');
+    else if (grewUp) toast('🐷 ' + PIG_NAME + 'が' + grewUp.name + 'に成長した！');
     else if (before.weight != null && w < before.weight) toast('🍎 もぐもぐ… ちょっと大きくなった！');
     else toast('🍎 ごはんをあげた！');
   } catch (e) {
