@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6eedb">
-<title>マイファーム体重管理</title>
+<title>ぶーちゃん牧場</title>
+<meta name="apple-mobile-web-app-title" content="ぶーちゃん牧場">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -69,7 +76,7 @@
   }
   .sign::before { left: 6px; } .sign::after { right: 6px; }
   .sign h1 { margin: 0 0 0 6px; font-size: clamp(16px, 5.2vw, 22px); white-space: nowrap; font-weight: 900; color: #4b2e15; letter-spacing: .02em; display: flex; align-items: center; gap: 6px; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
-  .sign h1 svg { width: 1.5em; height: 1.15em; flex: none; }
+  .sign h1 svg { width: 1.45em; height: 1.45em; flex: none; margin: -4px 0; }
   .goal-btn {
     flex: none; margin-right: 4px;
     border: 2px solid #b78a57; background: #fbf1df; color: #5a3a1e;
@@ -462,8 +469,8 @@
     <span class="rope l"></span><span class="rope r"></span>
     <header class="sign">
       <h1>
-        <svg viewBox="0 0 44 32" aria-hidden="true"><rect x="4" y="12" width="26" height="12" rx="3" fill="#7bb342" stroke="#3e5a1e" stroke-width="1.6"/><path d="M18 12 V3 H30 V12" fill="#cfe8f5" stroke="#3e5a1e" stroke-width="1.6"/><rect x="30" y="15" width="8" height="9" rx="2" fill="#7bb342" stroke="#3e5a1e" stroke-width="1.6"/><path d="M36 15 V8" stroke="#3e5a1e" stroke-width="2"/><circle cx="12" cy="25" r="6.5" fill="#4a3a2a" stroke="#2b1f14" stroke-width="1.4"/><circle cx="12" cy="25" r="2.4" fill="#e6c78a"/><circle cx="34" cy="27" r="4" fill="#4a3a2a" stroke="#2b1f14" stroke-width="1.4"/><circle cx="34" cy="27" r="1.5" fill="#e6c78a"/></svg>
-        マイファーム体重管理
+        <svg viewBox="9 -2 62 66" aria-hidden="true"><use href="#pig-g"/><use href="#acc-leaf"/></svg>
+        ぶーちゃん牧場
       </h1>
       <button class="goal-btn" id="openSettings" type="button">⚙ 目標設定</button>
     </header>

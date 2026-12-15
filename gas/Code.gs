@@ -1,5 +1,5 @@
 /**
- * マイファーム体重管理 — データ保存用 API（Google Apps Script）
+ * ぶーちゃん牧場 — データ保存用 API（Google Apps Script）
  *
  * 画面（GitHub Pages）から呼ばれて、スプレッドシートに体重を読み書きします。
  * 使い方は README.md の「Apps Script 側の準備」を見てください。
